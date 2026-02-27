@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SciQuest Unicorn Edition</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<div class="card">
+<div class="title">SciQuest - Unicorn Edition</div>
+<p class="sub">Level <span id="level">1</span> | XP <span id="xp">0</span> | Score <span id="score">0</span> | Coins <span id="coins">0</span> | Badges <span id="badges">0</span></p>
+<div class="barWrap"><div id="xpBar" class="bar"></div></div>
+</div>
+
+<div id="menu" class="card front-card">
+<div class="front-header">
+<div>
+<h3 id="greetingTitle">Welcome, Learner</h3>
+<p id="tipText" class="tip">Tip: Start with a short mission and build momentum.</p>
+</div>
+<div id="bestScore" class="mini-stat">Best Score: 0</div>
+</div>
+
+<div class="profile-row">
+<input id="playerName" type="text" maxlength="20" placeholder="Enter your name">
+<button class="btn small" onclick="FrontPage.saveName()">Save Name</button>
+</div>
+
+<div class="dashboard-grid">
+<div class="dash-card dash-kpi">
+<div class="metric">
+<span>Level</span>
+<b id="metricLevel">1</b>
+</div>
+<div class="metric">
+<span>Coins</span>
+<b id="metricCoins">0</b>
+</div>
+<div class="metric">
+<span>Daily Quest</span>
+<b id="metricQuest">0%</b>
+</div>
+<div class="metric">
+<span>Boss Wins</span>
+<b id="metricBossWins">0</b>
+</div>
+</div>
+
+<div class="dash-card">
+<h4>Subject Mastery</h4>
+<div class="mastery-row"><span>Physics</span><div class="mastery-track"><div id="masteryPhysics" class="mastery-fill"></div></div><b id="masteryPhysicsText">0%</b></div>
+<div class="mastery-row"><span>Biology</span><div class="mastery-track"><div id="masteryBiology" class="mastery-fill"></div></div><b id="masteryBiologyText">0%</b></div>
+<div class="mastery-row"><span>Chemistry</span><div class="mastery-track"><div id="masteryChemistry" class="mastery-fill"></div></div><b id="masteryChemistryText">0%</b></div>
+</div>
+
+<div class="dash-card">
+<h4>Smart Plan</h4>
+<p id="smartPlanText" class="dash-muted">Preparing your mission suggestion...</p>
+<div class="action-row">
+<button id="randomMissionBtn" class="btn small">Random Mission</button>
+<button id="continueMissionBtn" class="btn small ghost">Continue Journey</button>
+</div>
+</div>
+
+<div class="dash-card">
+<h4>Recent Badges</h4>
+<div id="dashboardBadges" class="badge-row"></div>
+</div>
+
+<div class="dash-card">
+<h4>Activity Feed</h4>
+<ul id="activityFeed" class="activity-feed"></ul>
+</div>
+</div>
+
+<h4>Learning Modes</h4>
+<div class="mode-grid">
+<div class="item" tabindex="0" onclick="Game.selectMode('puzzle')">Puzzle Missions <span class="kbd">1</span></div>
+<div class="item" tabindex="0" onclick="Game.selectMode('mcq')">MCQ Learning <span class="kbd">2</span></div>
+<div class="item" tabindex="0" onclick="Game.selectMode('flash')">Flashcards Revision <span class="kbd">3</span></div>
+<div class="item" tabindex="0" onclick="Game.selectMode('rapid')">Rapid Fire Quiz <span class="kbd">4</span></div>
+<div class="item" tabindex="0" onclick="Game.selectMode('tf')">True/False Drill <span class="kbd">5</span></div>
+<div class="item" tabindex="0" onclick="Game.selectMode('concept')">Concept Adventure <span class="kbd">6</span></div>
+<div class="item" tabindex="0" onclick="Game.selectMode('boss')">Boss Battle <span class="kbd">7</span></div>
+<div class="item" tabindex="0" onclick="Game.showMistakes()">Mistake Review <span class="kbd">8</span></div>
+</div>
+<p class="hint">Shortcuts: press 1 to 8 on keyboard.</p>
+<div id="questText" class="quest-pill">Daily Quest loading...</div>
+</div>
+
+<div id="subjects" class="card hidden">
+<h3>Select Subject</h3>
+<div class="item" onclick="Game.start('physics')">Physics</div>
+<div class="item" onclick="Game.start('biology')">Biology</div>
+<div class="item" onclick="Game.start('chemistry')">Chemistry</div>
+<button class="btn" onclick="Game.backMenu()">Back</button>
+</div>
+
+<div id="game" class="card hidden">
+<h3 id="title"></h3>
+<div id="content"></div>
+<button class="btn" onclick="Game.backSubjects()">Back</button>
+</div>
+
+<div id="mistakes" class="card hidden">
+<h3>Mistake Review</h3>
+<div id="mistakeList"></div>
+<button class="btn" onclick="Game.backMenuFromMistakes()">Back</button>
+</div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
+
